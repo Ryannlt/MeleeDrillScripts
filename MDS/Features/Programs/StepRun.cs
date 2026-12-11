@@ -6,7 +6,7 @@ using MDS.Shared.Players;
 namespace MDS.Features.Programs
 {
     // One step running: a slot per drill line and arena, each holding at most one fight at a time.
-    // Rolling deals an idle slot as soon as it is free; together waits for the whole round to end.
+    // Rolling deals an idle slot as soon as it is free; together waits for the whole round to end, then the drill's pause.
     // Once the step's rounds, fights each or minutes are reached no new fight starts, and the step is done when its last fight ends.
     public sealed class StepRun
     {
@@ -63,8 +63,21 @@ namespace MDS.Features.Programs
                 return;
             }
 
-            bool mayDeal = _step.Mode == StepMode.Rolling || Running == 0;
-            if (mayDeal && (ended || now >= _nextDealAt)) DealIdle(now);
+            if (_step.Mode == StepMode.Rolling) DealRolling(now, ended);
+            else DealTogether(now, ended);
+        }
+
+        private void DealRolling(float now, bool ended)
+        {
+            if (ended || now >= _nextDealAt) DealIdle(now);
+        }
+
+        // A new round waits the drill's pause, so players who fell in the last one can respawn and be picked again.
+        private void DealTogether(float now, bool ended)
+        {
+            if (Running > 0) return;
+            if (ended && _step.PauseSeconds > 0f) _nextDealAt = now + _step.PauseSeconds;
+            else if (ended || now >= _nextDealAt) DealIdle(now);
         }
 
         // Stopping leaves the fights as they are and only frees their players for the program.

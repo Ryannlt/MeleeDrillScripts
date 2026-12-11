@@ -1,6 +1,7 @@
 using System;
 using MDS.Shared.Game;
 using MDS.Shared.Logging;
+using MDS.Shared.Storage;
 
 namespace MDS.Shared.Runtime
 {
@@ -16,5 +17,10 @@ namespace MDS.Shared.Runtime
         IOverlayDrawer CreateOverlayDrawer(ModLog log);
 
         Random CreateRandom();
+
+        ISettingsStore CreatePrefsStore();
+
+        // Null on a client, and on a server until the mod's [ServerOnly] part has loaded.
+        IServerFiles ServerFiles { get; }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Holdfast.Modding;
+using MDS.Shared.Commands;
 using MDS.Shared.Game;
 using MDS.Shared.Logging;
 using MDS.Shared.Panel.Protocol;
@@ -9,32 +10,29 @@ using MDS.Shared.Players;
 
 namespace MDS.Features.Panel
 {
-    // Without XUI it still writes Panel.Host as none, so MDS's clients know to show their own panel.
     public sealed class HostLink : IDisposable
     {
         private const float PollSeconds = 1f;
-        private const float HostWaitSeconds = 30f;
 
         private readonly IModNetworking _networking;
         private readonly Replies _replies;
         private readonly PageSource _pages;
         private readonly PanelDoor _door;
         private readonly PlayerRegistry _players;
-        private readonly IClock _clock;
+        private readonly CommandRouter _commands;
         private readonly ModLog _log;
         private readonly OwnChannel _own;
         private readonly Rendezvous _rendezvous = new();
         private readonly HashSet<int> _viewers = new();
         private uint _hostId;
         private bool _announced;
-        private bool _verdictWritten;
 
         public HostLink(PageSource pages, PanelDoor door, ModContext context)
         {
             _networking = context.Networking;
             _replies = context.Replies;
             _players = context.Players;
-            _clock = context.Clock;
+            _commands = context.Commands;
             _log = context.Log.For("Panel");
             _pages = pages;
             _door = door;
@@ -90,16 +88,15 @@ namespace MDS.Features.Panel
                 _networking.RegisterModMessageListener(hostId);
                 _log.Info($"Joined XUI's panel on channel {hostId}.");
                 WriteHost(hostId.ToString());
-            }
-            else if (!_verdictWritten && _clock.GameSeconds >= HostWaitSeconds)
-            {
-                WriteHost(PanelWire.NoHost);
+                WriteCommands();
             }
         }
 
+        // XUI's Groups tab lists these so a group can be given one MDS command at a time.
+        private void WriteCommands() => _networking.SessionDataStore.SetValue(PanelWire.CommandsKey, PanelWire.Bytes(string.Join("\n", _commands.Names)));
+
         private void WriteHost(string value)
         {
-            _verdictWritten = true;
             _networking.SessionDataStore.SetValue(PanelWire.HostKey, PanelWire.Bytes(value));
         }
 

@@ -37,7 +37,7 @@ namespace MDS.Features.Panel
                 Vector2 size = arena.Max - arena.Min;
                 entry.Label = $"Arena {arena.Number}";
                 entry.Meta = $"{Numbers.Format(size.x)} x {Numbers.Format(size.y)} m";
-                entry.Template = $"arena {arena.Number} {{corner}} {{x}} {{z}}";
+                entry.Template = $"arena {arena.Number} {{corner}} {{at}}";
                 entry.Help = arena.ToString();
                 entry.Lines = new List<string> { $"first corner {Arena.Format(arena.Corner1)}", $"opposite corner {Arena.Format(arena.Corner2)}" };
                 entries.Add(entry);

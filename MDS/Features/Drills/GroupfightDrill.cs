@@ -17,6 +17,8 @@ namespace MDS.Features.Drills
 
         public string Name => "groupfight";
 
+        public string Title => "Groupfight";
+
         public DrillSyntax Syntax { get; } = new DrillSyntax(
             "Usage: rc groupfight [random|repeat] [distance] [spacing] [facing] [arena], numbers in that order, or by name: distance=25 facing=eastwest",
             0, DrillOption.Strategy, DrillOption.Distance, DrillOption.Spacing, DrillOption.Facing);

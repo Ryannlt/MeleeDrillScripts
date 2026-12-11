@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
+using MDS.Shared.Access;
 using MDS.Shared.Game;
 using MDS.Shared.Logging;
-using MDS.Shared.Players;
 
 namespace MDS.Shared.Commands
 {
@@ -14,20 +14,22 @@ namespace MDS.Shared.Commands
     }
 
     // A command that isn't this mod's passes silently, which is what lets several mods share the console.
-    // Every entry point goes through Handle, so the admin check here covers rc today and a UI later.
+    // Every entry point goes through Handle, so the access check here covers rc and the panel alike.
+    // Unlike XUI's copy, it asks XUI's groups: a group granted mds.<command> may run it without an rc login.
     public sealed class CommandRouter
     {
-        public const string AdminsOnly = "Only logged-in admins can run this.";
+        public const string AdminsOnly = "Only admins, or a group given this command in XUI, can run this.";
+        private const string AccessPrefix = "mds.";
 
         private readonly Dictionary<string, IConsoleCommand> _commands = new(StringComparer.OrdinalIgnoreCase);
         private readonly Replies _replies;
-        private readonly AdminRegistry _admins;
+        private readonly AccessGate _access;
         private readonly ModLog _log;
 
-        public CommandRouter(Replies replies, AdminRegistry admins, ModLog log)
+        public CommandRouter(Replies replies, AccessGate access, ModLog log)
         {
             _replies = replies;
-            _admins = admins;
+            _access = access;
             _log = log;
         }
 
@@ -50,7 +52,7 @@ namespace MDS.Shared.Commands
             if (!TryFind(input, out IConsoleCommand command, out string[] parameters)) return HandleResult.NotMine;
 
             if (!command.Validate(parameters, out string errorMessage)) return Refuse(playerId, command, errorMessage);
-            if (!_admins.IsAdmin(playerId)) return Refuse(playerId, command, AdminsOnly);
+            if (!_access.MayRun(playerId, AccessPrefix + command.Name)) return Refuse(playerId, command, AdminsOnly);
 
             command.Execute(playerId, parameters);
             return HandleResult.Ran;

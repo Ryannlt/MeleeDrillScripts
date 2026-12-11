@@ -34,8 +34,6 @@ namespace MDS.Shared.Panel.Protocol
 
     public static class PanelWire
     {
-        public const int Version = 1;
-
         public const string Hello = "Panel.Hello";
         public const string Bye = "Panel.Bye";
         public const string Run = "Panel.Run";
@@ -56,6 +54,14 @@ namespace MDS.Shared.Panel.Protocol
 
         public const string ModulesKey = "Panel.Modules";
         public const string HostKey = "Panel.Host";
+
+        // XUI bumps this in its store after every change to its groups, so a module that reads XUI-access.cfg knows to read it again.
+        // The value is only a counter, since everything in the store reaches every client.
+        public const string AccessVersionKey = "Panel.AccessVersion";
+
+        // A module writes its rc command names here, one per line, so XUI's Groups tab can grant them one by one.
+        // Names only: the store reaches every client.
+        public const string CommandsKey = "Panel.Commands";
         public const string NoHost = "none";
 
         public const string Ok = "ok";

@@ -85,14 +85,14 @@ namespace MDS.Features.Status
                 return;
             }
 
-            foreach (IPlayer player in players) _replies.LogOnClient(playerId, _report.Describe(player));
+            foreach (IPlayer player in players) _replies.LogOnClient(playerId, _report.Describe(player, playerId));
             _replies.Send(playerId, $"{group}: {players.Count} players, listed in your F2 log.");
         }
 
         private void DescribePlayer(int playerId, int targetId)
         {
             IPlayer target = _players.Find(targetId);
-            _replies.Send(playerId, target == null ? $"No player {targetId} is tracked." : _report.Describe(target));
+            _replies.Send(playerId, target == null ? $"No player {targetId} is tracked." : _report.Describe(target, playerId));
         }
     }
 }

@@ -515,7 +515,7 @@
                 },
                 {
                   "name": "strategy",
-                  "label": "Selection strategy",
+                  "label": "Selection",
                   "description": "How the players are chosen.",
                   "type": "set",
                   "values": "@PICK",
@@ -566,7 +566,7 @@
               ]
             },
             {
-              "label": "groupfight",
+              "label": "Groupfight",
               "meta": "whole teams",
               "command": "groupfight",
               "help": "Places each whole team in a line, facing the other.",
@@ -577,7 +577,7 @@
               "options": [
                 {
                   "name": "strategy",
-                  "label": "Selection strategy",
+                  "label": "Selection",
                   "description": "How each team's line is ordered.",
                   "type": "set",
                   "values": "@PICK_TEAMS",
@@ -627,7 +627,7 @@
           "name": "Free for all",
           "entries": [
             {
-              "label": "openmelee",
+              "label": "Open melee",
               "meta": "everyone",
               "command": "openmelee",
               "help": "Counts down, then places everyone on the field across the arena.",
@@ -638,7 +638,7 @@
               "options": [
                 {
                   "name": "strategy",
-                  "label": "Placement strategy",
+                  "label": "Placement",
                   "description": "How players are spread over the arena.",
                   "type": "set",
                   "values": "@MELEE",
@@ -692,7 +692,7 @@
               ]
             },
             {
-              "label": "popcorn",
+              "label": "Popcorn",
               "meta": "small fights",
               "command": "popcorn",
               "help": "Counts down, then splits both teams into small fights of mixed sizes across the arena.",
@@ -703,7 +703,7 @@
               "options": [
                 {
                   "name": "strategy",
-                  "label": "Placement strategy",
+                  "label": "Placement",
                   "description": "How the fights are laid out over the arena.",
                   "type": "set",
                   "values": "@POPCORN",
@@ -796,7 +796,7 @@
               "options": [
                 {
                   "name": "strategy",
-                  "label": "Selection strategy",
+                  "label": "Selection",
                   "description": "How the players for the spots are chosen.",
                   "type": "set",
                   "values": "@PICK",
@@ -851,7 +851,7 @@
               "options": [
                 {
                   "name": "strategy",
-                  "label": "Selection strategy",
+                  "label": "Selection",
                   "description": "How the players for the spots are chosen.",
                   "type": "set",
                   "values": "@PICK",
@@ -893,23 +893,8 @@
           ]
         },
         {
-          "name": "Training",
+          "name": "Preview",
           "entries": [
-            {
-              "label": "Shooting training",
-              "template": "shootingTraining {state}",
-              "run": "Apply",
-              "help": "Infinite firearm ammo and drawn bullet paths for the current map.",
-              "options": [
-                {
-                  "name": "state",
-                  "label": "Shooting training",
-                  "description": "On gives infinite ammo and draws each bullet's path.",
-                  "type": "set",
-                  "values": "@ONOFF"
-                }
-              ]
-            },
             {
               "label": "Clear preview",
               "help": "Clears the rings and borders a preview drew. Only you see a preview.",
@@ -1005,7 +990,6 @@
               "label": "flank",
               "meta": "2v1",
               "run": "Save",
-              "open": true,
               "help": "What the whole drill shares. Its spots and formation are listed under it.",
               "template": "customdrill flank set strategy={strategy} turn={turn} countdown={countdown} godmode={godmode} godModeSeconds={godModeSeconds}",
               "options": [
@@ -1083,7 +1067,7 @@
                       "name": "at",
                       "label": "Where",
                       "type": "point",
-                      "description": "Meters east (x) and north (z) of the arena center. Where I stand reads your spot when you add it.",
+                      "description": "Meters east (x) and north (z) of the arena center. Set to My Location reads your spot when you add it.",
                       "hereValue": "here",
                       "when": {
                         "kind": [
@@ -1166,7 +1150,7 @@
                       "name": "at",
                       "label": "Where",
                       "type": "point",
-                      "description": "Meters east (x) and north (z) of the arena center. Where I stand reads your spot when you add it.",
+                      "description": "Meters east (x) and north (z) of the arena center. Set to My Location reads your spot when you add it.",
                       "hereValue": "here",
                       "when": {
                         "kind": [
@@ -1305,7 +1289,7 @@
                   "name": "pause",
                   "label": "Pause",
                   "type": "number",
-                  "description": "Seconds of countdown before each drill.",
+                  "description": "Seconds of countdown before each drill, and between rounds that start all together.",
                   "min": 0,
                   "max": 30,
                   "hardMax": 300,
@@ -1330,7 +1314,6 @@
               "label": "pits",
               "meta": "2 drills",
               "run": "Save",
-              "open": true,
               "help": "What every drill in the program shares. Each drill can set its own selection and timing.",
               "template": "program pits set name={name} {repeat} {pick} {sides} {deal} pause={pause} fightSeconds={fightSeconds}",
               "options": [
@@ -1378,7 +1361,7 @@
                   "name": "pause",
                   "label": "Pause",
                   "type": "number",
-                  "description": "Seconds of countdown before each drill.",
+                  "description": "Seconds of countdown before each drill, and between rounds that start all together.",
                   "min": 0,
                   "max": 30,
                   "hardMax": 300,
@@ -1660,7 +1643,7 @@
                       "name": "pause",
                       "label": "Pause",
                       "type": "number",
-                      "description": "Seconds before this drill starts.",
+                      "description": "Seconds before this drill starts, and between its rounds when they start all together.",
                       "min": 0,
                       "max": 30,
                       "hardMax": 300,
@@ -1970,7 +1953,7 @@
                       "name": "pause",
                       "label": "Pause",
                       "type": "number",
-                      "description": "Seconds before this drill starts.",
+                      "description": "Seconds before this drill starts, and between its rounds when they start all together.",
                       "min": 0,
                       "max": 30,
                       "hardMax": 300,
@@ -2027,7 +2010,7 @@
           "entries": [
             {
               "label": "New arena",
-              "template": "arena {number} {corner} {x} {z}",
+              "template": "arena {number} {corner} {at}",
               "run": "Set corner",
               "help": "Makes the next arena from its first corner. Set the opposite corner the same way.",
               "options": [
@@ -2049,18 +2032,12 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ],
               "kind": "add"
@@ -2068,7 +2045,7 @@
             {
               "label": "Arena 1",
               "meta": "38 x 37 m",
-              "template": "arena 1 {corner} {x} {z}",
+              "template": "arena 1 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-40.99, 42.69)",
@@ -2084,25 +2061,19 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             },
             {
               "label": "Arena 2",
               "meta": "37 x 37 m",
-              "template": "arena 2 {corner} {x} {z}",
+              "template": "arena 2 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-3.35, 42.69)",
@@ -2118,25 +2089,19 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             },
             {
               "label": "Arena 3",
               "meta": "75 x 37 m",
-              "template": "arena 3 {corner} {x} {z}",
+              "template": "arena 3 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-40.99, 42.69)",
@@ -2152,25 +2117,19 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             },
             {
               "label": "Arena 4",
               "meta": "19 x 19 m",
-              "template": "arena 4 {corner} {x} {z}",
+              "template": "arena 4 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-40.99, 5.38)",
@@ -2186,25 +2145,19 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             },
             {
               "label": "Arena 5",
               "meta": "19 x 19 m",
-              "template": "arena 5 {corner} {x} {z}",
+              "template": "arena 5 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-22.17, 5.38)",
@@ -2220,25 +2173,19 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             },
             {
               "label": "Arena 6",
               "meta": "19 x 19 m",
-              "template": "arena 6 {corner} {x} {z}",
+              "template": "arena 6 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-40.99, 24.04)",
@@ -2254,25 +2201,19 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             },
             {
               "label": "Arena 7",
               "meta": "19 x 19 m",
-              "template": "arena 7 {corner} {x} {z}",
+              "template": "arena 7 {corner} {at}",
               "run": "Set corner",
               "lines": [
                 "first corner (-22.17, 24.04)",
@@ -2288,18 +2229,12 @@
                   "values": "@CORNER"
                 },
                 {
-                  "name": "x",
-                  "label": "x (east)",
-                  "description": "Meters east on the map. Empty, with z empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
-                },
-                {
-                  "name": "z",
-                  "label": "z (north)",
-                  "description": "Meters north on the map. Empty, with x empty, uses where you stand.",
-                  "type": "text",
-                  "placeholder": "where you stand"
+                  "name": "at",
+                  "label": "Where",
+                  "description": "Meters east (x) and north (z) on the map. Set to My Location reads your spot when you set it.",
+                  "type": "point",
+                  "hereValue": "here",
+                  "value": "here"
                 }
               ]
             }
@@ -2343,7 +2278,7 @@
               "type": "set",
               "values": "@FACING",
               "value": "NorthSouth",
-              "help": "The facing every drill uses when it doesn't say. rc: DrillOrientation"
+              "help": "The facing every drill uses when it doesn't say."
             },
             {
               "key": "countdownSeconds",
@@ -2355,7 +2290,7 @@
               "hardMax": 30,
               "step": 1,
               "value": "3",
-              "help": "Seconds open melee, popcorn and custom drills count down on screen before they start. rc: countdownSeconds"
+              "help": "Seconds open melee, popcorn and custom drills count down on screen before they start."
             }
           ]
         },
@@ -2371,7 +2306,7 @@
               "max": 60,
               "hardMax": 200,
               "value": "15",
-              "help": "Distance between the two xvx lines when a drill doesn't say, in meters. rc: xvxDistance"
+              "help": "Distance between the two xvx lines when a drill doesn't say, in meters."
             },
             {
               "key": "xvxSpacing",
@@ -2382,21 +2317,21 @@
               "max": 5,
               "hardMax": 20,
               "value": "1.5",
-              "help": "Distance between neighbors on an xvx line, in meters. rc: xvxSpacing"
+              "help": "Distance between neighbors on an xvx line, in meters."
             },
             {
               "key": "xvxStrategy",
-              "label": "Selection strategy",
+              "label": "Selection",
               "meta": "Round robin",
               "type": "set",
               "values": "@PICK",
               "value": "next",
-              "help": "How xvx chooses players when the drill doesn't say. rc: xvxStrategy"
+              "help": "How xvx chooses players when the drill doesn't say."
             }
           ]
         },
         {
-          "name": "groupfight",
+          "name": "Groupfight",
           "entries": [
             {
               "key": "groupfightDistance",
@@ -2407,7 +2342,7 @@
               "max": 60,
               "hardMax": 200,
               "value": 25,
-              "help": "Distance between the two groupfight lines, in meters. rc: groupfightDistance"
+              "help": "Distance between the two groupfight lines, in meters."
             },
             {
               "key": "groupfightSpacing",
@@ -2418,21 +2353,21 @@
               "max": 5,
               "hardMax": 20,
               "value": "1.5",
-              "help": "Distance between neighbors on a groupfight line, in meters. rc: groupfightSpacing"
+              "help": "Distance between neighbors on a groupfight line, in meters."
             },
             {
               "key": "groupfightStrategy",
-              "label": "Selection strategy",
+              "label": "Selection",
               "meta": "Random",
               "type": "set",
               "values": "@PICK_TEAMS",
               "value": "random",
-              "help": "How each groupfight line is ordered. rc: groupfightStrategy"
+              "help": "How each groupfight line is ordered."
             }
           ]
         },
         {
-          "name": "openmelee",
+          "name": "Open melee",
           "entries": [
             {
               "key": "openMeleeSpacing",
@@ -2443,7 +2378,7 @@
               "max": 5,
               "hardMax": 20,
               "value": 1.5,
-              "help": "The least distance between any two players in open melee, in meters. rc: openMeleeSpacing"
+              "help": "The least distance between any two players in open melee, in meters."
             },
             {
               "key": "openMeleeOffset",
@@ -2454,21 +2389,21 @@
               "max": 10,
               "hardMax": 50,
               "value": 2,
-              "help": "How far in from the arena edges everyone is kept, in meters. rc: openMeleeOffset"
+              "help": "How far in from the arena edges everyone is kept, in meters."
             },
             {
               "key": "openMeleeStrategy",
-              "label": "Placement strategy",
+              "label": "Placement",
               "meta": "Pockets",
               "type": "set",
               "values": "@MELEE",
               "value": "Scatter",
-              "help": "How open melee spreads players when the drill doesn't say. rc: openMeleeStrategy"
+              "help": "How open melee spreads players when the drill doesn't say."
             }
           ]
         },
         {
-          "name": "popcorn",
+          "name": "Popcorn",
           "entries": [
             {
               "key": "popcornMin",
@@ -2477,7 +2412,7 @@
               "type": "set",
               "values": "@SMALLEST",
               "value": "2v1",
-              "help": "The smallest popcorn fight. Only the total counts. rc: popcornMin",
+              "help": "The smallest popcorn fight. Only the total counts.",
               "stepper": true
             },
             {
@@ -2487,7 +2422,7 @@
               "type": "set",
               "values": "@LARGEST",
               "value": "4v4",
-              "help": "The largest popcorn fight. 4v4 suits 10v10 and under. rc: popcornMax",
+              "help": "The largest popcorn fight. 4v4 suits 10v10 and under.",
               "stepper": true
             },
             {
@@ -2499,7 +2434,7 @@
               "max": 30,
               "hardMax": 100,
               "value": 6,
-              "help": "The least distance between players of different fights, in meters. rc: popcornDistance"
+              "help": "The least distance between players of different fights, in meters."
             },
             {
               "key": "popcornLineDistance",
@@ -2510,7 +2445,7 @@
               "max": 30,
               "hardMax": 100,
               "value": 6,
-              "help": "Distance between a fight's two lines, in meters. rc: popcornLineDistance"
+              "help": "Distance between a fight's two lines, in meters."
             },
             {
               "key": "popcornSpacing",
@@ -2521,16 +2456,16 @@
               "max": 5,
               "hardMax": 20,
               "value": "1.5",
-              "help": "Distance between neighbors on a fight's line, in meters. rc: popcornSpacing"
+              "help": "Distance between neighbors on a fight's line, in meters."
             },
             {
               "key": "popcornStrategy",
-              "label": "Placement strategy",
+              "label": "Placement",
               "meta": "Even spread",
               "type": "set",
               "values": "@POPCORN",
               "value": "Spread",
-              "help": "How popcorn lays out its fights when the drill doesn't say. rc: popcornStrategy"
+              "help": "How popcorn lays out its fights when the drill doesn't say."
             }
           ]
         },
@@ -2553,7 +2488,7 @@
                 }
               ],
               "value": "false",
-              "help": "Writes MDS's debug lines to the server log. rc: MDSDebugLogging"
+              "help": "Writes MDS's debug lines to the server log."
             }
           ]
         }

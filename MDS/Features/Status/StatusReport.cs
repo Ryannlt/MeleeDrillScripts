@@ -57,11 +57,12 @@ namespace MDS.Features.Status
             }
         }
 
-        public string Describe(IPlayer player)
+        // Where a player stands goes only to a superadmin, since a group member must never see enemy positions.
+        public string Describe(IPlayer player, int viewerId)
         {
             string admin = _admins.IsAdmin(player.PlayerId) ? ", admin" : string.Empty;
             string side = player.Faction.HasValue ? FactionResolver.DisplayName(player.Faction.Value) : "no faction yet";
-            return $"{player}{admin}, {side}, {(player.IsAlive ? "alive" : "not alive")}{Position(player.PlayerId)}";
+            return $"{player}{admin}, {side}, {(player.IsAlive ? "alive" : "not alive")}{(_admins.IsAdmin(viewerId) ? Position(player.PlayerId) : string.Empty)}";
         }
 
         private string Position(int playerId)

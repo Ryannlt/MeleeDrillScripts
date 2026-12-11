@@ -9,9 +9,10 @@ namespace MDS.Features.Arenas
 {
     public sealed class ArenaCommand : IConsoleCommand
     {
-        public const string Usage = "Usage: rc arena [number] [corner1|corner2] [x z], or rc arena show [on|off]";
+        public const string Usage = "Usage: rc arena [number] [corner1|corner2] [x z|here], or rc arena show [on|off]";
 
         private const string ShowWord = "show";
+        private const string HereWord = "here";
 
         // "show", then on or off.
         private const int ShowAndState = 2;
@@ -51,8 +52,10 @@ namespace MDS.Features.Arenas
         private static bool IsCornerRequest(string[] parameters)
         {
             return TrySplitNumber(parameters, out _, out string[] rest)
-                && (rest.Length == 0 || (EnumParser.TryParseStrict(rest[0], out ArenaCorner _) && (rest.Length == 1 || ArenaParser.TryParseCorner(rest[1..], out _))));
+                && (rest.Length == 0 || (EnumParser.TryParseStrict(rest[0], out ArenaCorner _) && (rest.Length == 1 || IsHere(rest[1..]) || ArenaParser.TryParseCorner(rest[1..], out _))));
         }
+
+        private static bool IsHere(string[] coordinates) => coordinates.Length == 1 && coordinates[0].Equals(HereWord, StringComparison.OrdinalIgnoreCase);
 
         // The arena number is optional, and a bare corner means arena 1.
         private static bool TrySplitNumber(string[] parameters, out int number, out string[] rest)
@@ -114,7 +117,7 @@ namespace MDS.Features.Arenas
 
         private bool TryGetPosition(int playerId, string[] coordinates, out Vector2 position)
         {
-            if (coordinates.Length > 0) return ArenaParser.TryParseCorner(coordinates, out position);
+            if (coordinates.Length > 0 && !IsHere(coordinates)) return ArenaParser.TryParseCorner(coordinates, out position);
 
             bool found = _queries.TryGetPosition(playerId, out Vector3 standing);
             position = new Vector2(standing.x, standing.z);

@@ -39,8 +39,10 @@ namespace MDS.Features.Programs
         public bool IsDone => _phase == Phase.Done;
 
         public string Status => _phase == Phase.Running
-            ? $"{Name} is on step {_index + 1} of {_plan.Steps.Count}, with {_step.Running} fight(s) running."
-            : $"{Name} is pausing before step {_index + 1} of {_plan.Steps.Count}.";
+            ? $"{Name}: step {_index + 1} of {_plan.Steps.Count}, {Fights(_step.Running)} running."
+            : $"{Name}: pausing before step {_index + 1} of {_plan.Steps.Count}.";
+
+        private static string Fights(int count) => count == 1 ? "1 fight" : $"{count} fights";
 
         public IEnumerator Body()
         {

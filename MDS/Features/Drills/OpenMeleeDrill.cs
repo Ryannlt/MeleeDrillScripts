@@ -10,7 +10,7 @@ namespace MDS.Features.Drills
 {
     public sealed class OpenMeleeDrill : IDrill
     {
-        private const string Title = "Open Melee";
+        private const string CountdownTitle = "Open Melee";
         private const float GodModeAfterMoveSeconds = 2f;
 
         private readonly DrillKit _kit;
@@ -25,6 +25,8 @@ namespace MDS.Features.Drills
         }
 
         public string Name => "openmelee";
+
+        public string Title => "Open melee";
 
         public DrillSyntax Syntax { get; } = new DrillSyntax(
             "Usage: rc openmelee [scatter|spread|groups|teams|random] [spacing] [offset] [facing] [early|late] [arena], numbers in that order, or by name: strategy=spread spacing=2 facing=90 teleport=early",
@@ -56,7 +58,7 @@ namespace MDS.Features.Drills
             if (error.Length > 0) return false;
 
             DrillRun started = new DrillRun(Name, _kit.ArenaFor(options));
-            var timing = new DrillTiming(Title, true, GodModeAfterMoveSeconds) { Teleport = options.GetTeleport(TeleportTime.Late) };
+            var timing = new DrillTiming(CountdownTitle, true, GodModeAfterMoveSeconds) { Teleport = options.GetTeleport(TeleportTime.Late) };
             _countdown.Start(timing, started, () => Place(started, request, scope));
             run = started;
             return true;

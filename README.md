@@ -36,7 +36,6 @@ rc program pits create next balance
 rc program pits add xvx 2 1 (4,5,6,7) rounds 3
 rc program pits run
 rc program stop
-rc shootingTraining
 rc mds
 ```
 
@@ -63,8 +62,8 @@ Commands and keys are not case sensitive.
 | `rc mds player <id>` | Shows one player: name, admin, faction, alive, position |
 | `rc arena` | Lists every arena that is set |
 | `rc arena <n>` | Shows arena n |
-| `rc arena [n] corner1 [x z]` | Sets the first corner of arena n, or arena 1 without a number. Without coordinates it uses where you stand |
-| `rc arena [n] corner2 [x z]` | Sets the opposite corner |
+| `rc arena [n] corner1 [x z\|here]` | Sets the first corner of arena n, or arena 1 without a number. With `here` or no coordinates it uses where you stand |
+| `rc arena [n] corner2 [x z\|here]` | Sets the opposite corner |
 | `rc arena show [on\|off]` | Paints every arena on the ground: a thin border that fades inward and the arena number in the middle, one color per arena. Only you see it. With no argument it switches to the other state |
 | `rc xvx <attackers> <defenders> [options]` | Places two lines of picked players facing each other across the arena center. Anyone else standing where the lines go is sent back to their spawn |
 | `rc groupfight [options]` | Places each whole team in a line, facing the other |
@@ -81,7 +80,6 @@ Commands and keys are not case sensitive.
 | `rc customdrill <name> delete` | Deletes the drill until the next map |
 | `rc preview <drill> [options]` | Shows where a drill would put players, without moving anyone: yellow rings for attackers, cyan for defenders, and a white border round the area `openmelee` draws from. Only you see it. Open melee and a random facing draw again when the drill runs, so this is one sample. It stays until the next preview |
 | `rc preview off` | Clears the preview |
-| `rc shootingTraining [on\|off]` | Turns infinite firearm ammo and drawn bullet paths on or off for the current map. With no argument it switches to the other state |
 | `rc program` | Lists the programs, or says how the running one is doing. See [Programs](#programs) |
 | `rc program <name>` | Shows a program as the lines that make it |
 | `rc program <name> create [settings]` | Makes a program. It lasts until the next map |
@@ -233,7 +231,7 @@ A config line is the rc words with commas: `set,<settings>` or `add,<drill>`. Li
 | `random`, `any`, `next` or `repeat` | How drills pick their players. `next`, a round robin, without it |
 | `fill` or `balance` | `fill` runs every fight as written: in a 2v1 the attackers are always the 2. `balance` chooses each fight's sides to play the most people, so a 2v1 can run as a 1v2. `fill` without it |
 | `together` or `rolling` | `together` starts a new round once every fight of the last round is over. `rolling` starts an arena's next fight as soon as its last one is over. `together` without it |
-| pause | The first number. Seconds of countdown before each drill. 5 without it |
+| pause | The first number. Seconds of countdown before each drill, and between rounds that start all together, so the fallen can respawn. 5 without it |
 | fight time | The second number. How long a fight can last, 0 for no limit. No limit without it |
 | `loop` or `once` | Whether the program starts over after its last drill. `once` without it |
 

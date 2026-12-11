@@ -20,6 +20,8 @@ namespace MDS.Features.Drills
 
         public string Name => "xvx";
 
+        public string Title => "xvx";
+
         public DrillSyntax Syntax { get; } = new DrillSyntax(
             "Usage: rc xvx <attackers> <defenders> [strategy] [distance] [spacing] [facing] [mirror] [arena], numbers in that order, or by name: spacing=1 facing=90",
             RequiredOptions, DrillOption.Attackers, DrillOption.Defenders, DrillOption.Strategy, DrillOption.Distance, DrillOption.Spacing, DrillOption.Facing, DrillOption.Mirror);

@@ -5,6 +5,8 @@ namespace MDS.Shared.Panel.Protocol
 {
     public sealed class PanelPage
     {
+        // The protocol major the page was written for; a page with none is version 1.
+        public int Version { get; set; } = Compat.Version;
         public string Module { get; set; } = string.Empty;
         public string Tab { get; set; } = string.Empty;
         public string Icon { get; set; } = string.Empty;
@@ -19,6 +21,16 @@ namespace MDS.Shared.Panel.Protocol
         public List<PanelGroup> Groups { get; set; } = new();
         public List<PanelArena> Arenas { get; set; } = new();
         public List<PanelPlayer> Players { get; set; } = new();
+
+        // A page drawn by a view of its own, which XUI registers by this name, instead of the list and option columns.
+        // A module leaves it empty; only XUI's own tabs use one, as the Groups tab does.
+        public string Layout { get; set; } = string.Empty;
+
+        // That view's own JSON, carried as text, so the page vocabulary needs no word for what only one view reads.
+        public string Data { get; set; } = string.Empty;
+
+        // A blocks page's tree (layout "blocks", v2): a module's own screen drawn from the kit's elements.
+        public List<PanelBlock> Blocks { get; set; } = new();
     }
 
     public sealed class PanelStatus
@@ -93,10 +105,19 @@ namespace MDS.Shared.Panel.Protocol
         // A set drawn as - and + around its value instead of a dropdown, for an ordered list such as fight sizes.
         public bool Stepper { get; set; }
 
+        // A number drawn as a slider with a box beside it: the slider covers min to max, the box takes anything up to hardMax.
+        public bool Typed { get; set; }
+
+        // A set drawn as joined buttons instead of a dropdown, for two to four short choices (2.1).
+        public bool Segments { get; set; }
+
+        // A number of seconds shown and typed as m:ss, on a slider with a box, so a time never has to be typed in a format on a pad (2.1).
+        public bool Clock { get; set; }
+
         // Shown only while each named option's value, or its default, is one of the listed values.
         public Dictionary<string, List<string>> When { get; set; } = new();
 
-        // A point option with this set gets a "Where I stand" button that sends this value.
+        // A point option with this set gets a "Set to My Location" button that sends this value.
         public string HereValue { get; set; } = string.Empty;
     }
 
@@ -118,6 +139,7 @@ namespace MDS.Shared.Panel.Protocol
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
+        public string Tag { get; set; } = string.Empty;
         public string Faction { get; set; } = string.Empty;
         public string PlayerClass { get; set; } = string.Empty;
     }
@@ -133,5 +155,8 @@ namespace MDS.Shared.Panel.Protocol
         public const string Name = "name";
         public const string Text = "text";
         public const string Player = "player";
+
+        // A color as "r,g,b" (0 to 255) with the color square and hue strip; settingValue is the color it started from (2.1).
+        public const string Color = "color";
     }
 }

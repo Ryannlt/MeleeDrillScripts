@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using Holdfast.Modding;
+using MDS.Features.Access;
 using MDS.Features.Arenas;
 using MDS.Features.Drills;
 using MDS.Features.Panel;
 using MDS.Features.Programs;
-using MDS.Features.ShootingTraining;
 using MDS.Features.Status;
+using MDS.Shared.Access;
 using MDS.Shared.Commands;
 using MDS.Shared.Config;
 using MDS.Shared.Game;
@@ -40,8 +41,9 @@ namespace MDS
             Round = new RoundTracker();
             Players = new PlayerRegistry(Round, Queries, Log);
             Admins = new AdminRegistry(Players, Log);
+            Access = new AccessGate(Admins, Players, new AccessRules());
             Settings = new SettingsRegistry(Log);
-            Commands = new CommandRouter(Replies, Admins, Log);
+            Commands = new CommandRouter(Replies, Access, Log);
             Config = new ConfigRouter(ConfigPrefix, Log);
 
             BuildFeatures();
@@ -77,6 +79,9 @@ namespace MDS
 
         public AdminRegistry Admins { get; }
 
+        // Superadmins and XUI's groups, read from XUI's cfg, for every check of who may run what.
+        public AccessGate Access { get; }
+
         public SettingsRegistry Settings { get; }
 
         public CommandRouter Commands { get; }
@@ -100,13 +105,13 @@ namespace MDS
             Settings.Register(new DebugLoggingSetting(Log, Replies));
             Config.Register(new DebugLoggingVariable(Log));
 
+            if (IsServer) _features.Add(new AccessFeature(this));
             var arena = new ArenaFeature(this);
             _features.Add(arena);
             var drills = new DrillsFeature(this, arena.Store);
             _features.Add(drills);
             var programs = new ProgramsFeature(this, drills.Catalog);
             _features.Add(programs);
-            _features.Add(new ShootingTrainingFeature(this));
             _features.Add(new StatusFeature(this, arena.Store));
             Panel = new PanelFeature(this, new PanelLists(arena.Store, drills.Book, programs));
             _features.Add(Panel);

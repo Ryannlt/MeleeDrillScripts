@@ -1,6 +1,7 @@
 using System;
 using MDS.Shared.Game;
 using MDS.Shared.Logging;
+using MDS.Shared.Storage;
 
 namespace MDS.Shared.Runtime
 {
@@ -15,5 +16,9 @@ namespace MDS.Shared.Runtime
         public IOverlayDrawer CreateOverlayDrawer(ModLog log) => new UnityOverlayDrawer(log);
 
         public Random CreateRandom() => new Random();
+
+        public ISettingsStore CreatePrefsStore() => new PrefsStore();
+
+        public IServerFiles ServerFiles => ServerFilesSeam.Current;
     }
 }

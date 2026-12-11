@@ -10,7 +10,7 @@ namespace MDS.Features.Panel
         {
             if (!context.IsServer) return;
 
-            Pages = new PageSource(lists, context.Admins, new SettingValues(context.Settings, context.Replies));
+            Pages = new PageSource(lists, context.Access, new SettingValues(context.Settings, context.Replies));
             Door = new PanelDoor(context.Commands, context.Replies);
             _link = new HostLink(Pages, Door, context);
         }

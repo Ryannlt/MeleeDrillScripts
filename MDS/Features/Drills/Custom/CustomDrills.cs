@@ -25,6 +25,8 @@ namespace MDS.Features.Drills.Custom
 
         public string Name => "customdrill";
 
+        public string Title => "Custom";
+
         public DrillSyntax Syntax { get; } = new DrillSyntax(
             "Usage: rc customdrill <name|number> [strategy] [mirror] [early|late] [arena], or by name: strategy=next turn=90 arena=2 teleport=early. A turn goes by name only. rc customdrill alone lists them",
             1, DrillOption.Name, DrillOption.Strategy, DrillOption.Turn, DrillOption.Mirror, DrillOption.Teleport);

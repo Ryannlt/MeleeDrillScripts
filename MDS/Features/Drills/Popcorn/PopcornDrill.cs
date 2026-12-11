@@ -9,7 +9,6 @@ namespace MDS.Features.Drills.Popcorn
 {
     public sealed class PopcornDrill : IDrill
     {
-        private const string Title = "Popcorn";
 
         // Just long enough that nobody is hit as the fights land.
         private const float GodModeAfterMoveSeconds = 1f;
@@ -32,6 +31,8 @@ namespace MDS.Features.Drills.Popcorn
         }
 
         public string Name => "popcorn";
+
+        public string Title => "Popcorn";
 
         public DrillSyntax Syntax { get; } = new DrillSyntax(
             "Usage: rc popcorn [scatter|spread|tight|random] [min] [max] [distance] [lineDistance] [spacing] [early|late] [arena], numbers in that order, or by name: strategy=tight min=2v1 max=5v5 distance=10 teleport=late",

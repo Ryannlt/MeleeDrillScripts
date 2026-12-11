@@ -7,6 +7,9 @@ namespace MDS.Features.Drills
     {
         string Name { get; }
 
+        // How the panel names it to people.
+        string Title { get; }
+
         DrillSyntax Syntax { get; }
 
         // A drill that picks only some players also sends anyone else standing where it places them back to a spawn.

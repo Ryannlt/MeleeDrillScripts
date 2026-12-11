@@ -117,11 +117,9 @@ namespace MDS.Features.Panel
             string arenas = drill.Arenas.Count == 1 ? $"arena {drill.Arenas[0]}" : $"arenas {string.Join(",", drill.Arenas)}";
             string label = drill.Drill.Name switch
             {
-                "xvx" => $"xvx {options.Get(DrillOption.Attackers)}v{options.Get(DrillOption.Defenders)}",
-                "groupfight" => "Groupfight",
-                "openmelee" => "Open melee",
-                "popcorn" => "Popcorn",
-                _ => $"Custom: {options.GetName()}",
+                "xvx" => $"{drill.Drill.Title} {options.Get(DrillOption.Attackers)}v{options.Get(DrillOption.Defenders)}",
+                CustomDrillName => $"{drill.Drill.Title}: {options.GetName()}",
+                _ => drill.Drill.Title,
             };
             return (label, arenas);
         }

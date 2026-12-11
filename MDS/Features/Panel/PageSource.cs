@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using MDS.Features.Arenas;
 using MDS.Features.Drills.Custom;
 using MDS.Features.Programs;
+using MDS.Shared.Access;
 using MDS.Shared.Panel.Protocol;
-using MDS.Shared.Players;
 using UnityEngine;
 
 namespace MDS.Features.Panel
@@ -13,6 +13,7 @@ namespace MDS.Features.Panel
     public sealed class PageSource
     {
         public const string Module = "mds";
+        private const string AccessPrefix = "mds.";
         private const string Tab = "MDS";
         private const string Icon = "M";
         private const int Order = 10;
@@ -20,28 +21,30 @@ namespace MDS.Features.Panel
         private readonly ArenaStore _arenas;
         private readonly CustomDrillBook _drills;
         private readonly ProgramsFeature _programs;
-        private readonly AdminRegistry _admins;
+        private readonly AccessGate _access;
         private readonly SettingValues _settings;
 
-        public PageSource(PanelLists lists, AdminRegistry admins, SettingValues settings)
+        public PageSource(PanelLists lists, AccessGate access, SettingValues settings)
         {
             _arenas = lists.Arenas;
             _drills = lists.Drills;
             _programs = lists.Programs;
-            _admins = admins;
+            _access = access;
             _settings = settings;
         }
 
         public List<PanelPage> For(int playerId)
         {
-            if (!_admins.IsAdmin(playerId)) return new List<PanelPage> { new() { Module = Module, Tab = Tab, Icon = Icon, Order = Order, Denied = true } };
+            if (!_access.MayRunAny(playerId, AccessPrefix)) return new List<PanelPage> { new() { Module = Module, Tab = Tab, Icon = Icon, Order = Order, Denied = true } };
 
             var pages = new List<PanelPage>();
             List<PanelArena> arenas = ArenaList();
+            PanelStatus status = RunningStatus();
             foreach (string json in PanelCatalog.Pages)
             {
                 if (!PanelCodec.TryRead(json, out PanelPage page)) continue;
                 page.Arenas = arenas;
+                page.Status = status;
                 Fill(page);
                 pages.Add(page);
             }
@@ -55,16 +58,16 @@ namespace MDS.Features.Panel
             {
                 case "Drills": Group(page, "Custom").Entries.AddRange(PageEntries.CustomDrillsToRun(_drills.All)); break;
                 case "Custom drills": Group(page, "Custom drills").Entries.AddRange(CustomDrillEntries.For(_drills.All)); break;
-                case "Programs": FillPrograms(page); break;
+                case "Programs": Group(page, "Programs").Entries.AddRange(ProgramEntries.For(_programs.Book.All, _drills.All)); break;
                 case "Arenas": FillArenas(page); break;
             }
         }
 
-        private void FillPrograms(PanelPage page)
+        // A running program shows on every page, so a drill started from Drills can see it and stop it.
+        private PanelStatus RunningStatus()
         {
             ProgramRun running = _programs.Runner.Current;
-            page.Status = running == null ? null : new PanelStatus { Text = running.Status, Action = new PanelAction { Label = "Stop", Text = "program stop" } };
-            Group(page, "Programs").Entries.AddRange(ProgramEntries.For(_programs.Book.All, _drills.All));
+            return running == null ? null : new PanelStatus { Text = running.Status, Action = new PanelAction { Label = "Stop", Text = "program stop" } };
         }
 
         private void FillArenas(PanelPage page)
