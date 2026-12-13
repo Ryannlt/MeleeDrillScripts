@@ -4,7 +4,7 @@ using UnityEngine;
 namespace MDS.Shared.Storage
 {
     // The key prefix is XUI's on purpose: MDS reads the groups XUI keeps.
-    // Server PlayerPrefs survive a restart and are shared by every mod in the process (spike S4), so a module reads the same text.
+    // Server PlayerPrefs survive a restart and are shared by every mod in the process, so a module reads the same text.
     public sealed class PrefsStore : ISettingsStore
     {
         private const string KeyPrefix = "XUI.";
@@ -13,6 +13,8 @@ namespace MDS.Shared.Storage
         public void Prepare(Action done) => done();
 
         public void Read(string name, Action<string> done) => done(PlayerPrefs.HasKey(KeyPrefix + name) ? PlayerPrefs.GetString(KeyPrefix + name) : null);
+
+        public bool IsUnreadable(string name) => false;
 
         public bool Write(string name, string text)
         {

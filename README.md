@@ -380,3 +380,11 @@ MDS logs `Unknown config variable` for any old key it still gets.
 ## Support
 
 Feedback and bugs: open a GitHub issue or DM **@ryanlt** on Discord.
+
+---
+
+## License
+
+MDS is under the [GNU General Public License v3.0](LICENSE) with a few [exceptions](LICENSE-EXCEPTIONS.md). You can use it, change it and share it. If you share a changed version, keep the credit and share its source under the same license.
+
+Your own mod can work with MDS under any license, closed source included.
